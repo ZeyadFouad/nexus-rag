@@ -4,6 +4,8 @@ Ask a question about a set of documents and get an answer that comes **only** fr
 
 The demo knowledge base is a set of company security-policy snippets (passwords, MFA, database access, firewall updates…).
 
+**▶ [Try the search stages live in your browser](https://zeyadfouad.vercel.app/nexus-demo.html)** · [Case study](https://zeyadfouad.vercel.app/nexus.html)
+
 ![Nexus RAG pipeline](https://zeyadfouad.vercel.app/media/nexus-pipeline.png)
 
 ## How it works
