@@ -1,44 +1,50 @@
-# Nexus RAG — Hybrid Retrieval-Augmented Generation Q&A System
+# Nexus RAG: Hybrid Retrieval-Augmented Generation
 
-A hybrid RAG pipeline that combines keyword and semantic search to answer questions over a document set, wrapped in a Streamlit app with a live pipeline-stage visualizer and analytics dashboard.
+Ask a question about a set of documents and get an answer that comes **only** from those documents. Nexus RAG combines keyword search and meaning search, re-ranks the results with a cross-encoder, then lets a small local language model answer from the best match.
+
+The demo knowledge base is a set of company security-policy snippets (passwords, MFA, database access, firewall updates…).
+
+![Nexus RAG pipeline](docs/pipeline.png)
 
 ## How it works
 
+1. **Keyword search (BM25):** scores every chunk on exact word overlap with the question, using `rank_bm25`.
+2. **Meaning search (dense):** embeds the question and the chunks with `all-MiniLM-L6-v2` and scores them by cosine similarity.
+3. **Hybrid fusion:** normalises both scores to 0–1, averages them 50/50 and keeps the top 3 chunks.
+4. **Re-ranking:** the `cross-encoder/ms-marco-MiniLM-L-6-v2` model reads the question and each candidate together and picks the single best chunk.
+5. **Answer generation:** `Qwen2.5-0.5B-Instruct` answers using only that chunk. If the answer isn't there, it replies *"I cannot find that in the official documentation."*
+
+![Why each stage is there](docs/why-hybrid.png)
+
+## Files
+
+| File | What it does |
+|---|---|
+| `app.py` | Streamlit web app: type a question, see the answer, and open **Inspect Pipeline Mechanics** to see which chunk was used |
+| `advanced_rag_step.py` | The same pipeline as a script that prints each step in the terminal |
+| `requirements.txt` | Python dependencies |
+
+## Run it
+
+```bash
+git clone https://github.com/ZeyadFouad/nexus-rag.git
+cd nexus-rag
+pip install -r requirements.txt
+streamlit run app.py
 ```
-Query → BM25 keyword search ─┐
-                              ├─→ Hybrid fusion → Cross-encoder re-ranking → Flan-T5 answer generation
-Query → Dense vector search ─┘        (ms-marco-MiniLM)
+
+Or run the step-by-step version in the terminal:
+
+```bash
+python advanced_rag_step.py
 ```
 
-1. **BM25 retrieval** — classic keyword search over the corpus
-2. **Dense retrieval** — semantic search via vector embeddings
-3. **Hybrid fusion** — combines both result sets
-4. **Cross-encoder re-ranking** — `ms-marco-MiniLM` re-scores candidates for precision
-5. **Generation** — a local Flan-T5 model produces the final answer
-
-## Features
-
-- Single-file Streamlit app (`nexus_rag.py`)
-- Pipeline-stage visualization — see each retrieval/ranking step as it runs
-- Analytics dashboard for retrieval and generation performance
-- Runs locally, no external LLM API required
+The first run downloads the three models from Hugging Face (about 1.2 GB). Everything then runs locally, with no paid API.
 
 ## Tech stack
 
-Python · Streamlit · BM25 · sentence embeddings · `ms-marco-MiniLM` cross-encoder · Flan-T5
-
-## Getting started
-
-```bash
-git clone https://github.com/your-username/nexus-rag.git
-cd nexus-rag
-pip install -r requirements.txt
-streamlit run nexus_rag.py
-```
-
-## Notes
-
-Built and debugged for cross-platform stability, including resolving dependency-version conflicts (Python 3.11 vs. 3.14) and tuning generation parameters to fix truncated answers.
+Python · Streamlit · rank_bm25 · sentence-transformers · Hugging Face Transformers · Qwen2.5-0.5B-Instruct
 
 ---
-Part of Zeyad Fouad Talaat's AI engineering portfolio.
+
+Built by **Zeyad Fouad** · [Portfolio](https://zeyadfouad.vercel.app) · [LinkedIn](https://www.linkedin.com/in/zeyadfouad/)
