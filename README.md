@@ -4,9 +4,9 @@ Ask a question about a set of documents and get an answer that comes **only** fr
 
 The demo knowledge base is a set of company security-policy snippets (passwords, MFA, database access, firewall updates…).
 
-**▶ [Try the search stages live in your browser](https://zeyadfouad.vercel.app/nexus-demo.html)** · [Case study](https://zeyadfouad.vercel.app/nexus.html)
+**▶ [Try the search stages live in your browser](https://zeyadfouad.dev/nexus-demo.html)** · [Case study](https://zeyadfouad.dev/nexus.html)
 
-![Nexus RAG pipeline](https://zeyadfouad.vercel.app/media/nexus-pipeline.png)
+![Nexus RAG pipeline](https://zeyadfouad.dev/media/nexus-pipeline.png)
 
 ## How it works
 
@@ -16,7 +16,7 @@ The demo knowledge base is a set of company security-policy snippets (passwords,
 4. **Re-ranking:** the `cross-encoder/ms-marco-MiniLM-L-6-v2` model reads the question and each candidate together and picks the single best chunk.
 5. **Answer generation:** `Qwen2.5-0.5B-Instruct` answers using only that chunk. If the answer isn't there, it replies *"I cannot find that in the official documentation."*
 
-![Why each stage is there](https://zeyadfouad.vercel.app/media/nexus-why-hybrid.png)
+![Why each stage is there](https://zeyadfouad.dev/media/nexus-why-hybrid.png)
 
 ## Files
 
@@ -49,4 +49,4 @@ Python · Streamlit · rank_bm25 · sentence-transformers · Hugging Face Transf
 
 ---
 
-Built by **Zeyad Fouad** · [Portfolio](https://zeyadfouad.vercel.app) · [LinkedIn](https://www.linkedin.com/in/zeyadfouad/)
+Built by **Zeyad Fouad** · [Portfolio](https://zeyadfouad.dev) · [LinkedIn](https://www.linkedin.com/in/zeyadfouad/)
